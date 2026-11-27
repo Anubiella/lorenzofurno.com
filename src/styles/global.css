@@ -2,7 +2,7 @@
 :root {
   --paper: #f3efe6;
   --ink: #1b1a17;
-  --ink-soft: #4f4b44;
+  --ink-soft: #44403a;
   --ink-faint: #6a655b;
   --rule: #d8d1c2;
   --accent: #9c3f1a;
@@ -62,15 +62,10 @@
 
 html {
   -webkit-text-size-adjust: 100%;
-  scroll-behavior: smooth;
   scroll-padding-top: 5rem;
 }
-
-@media (prefers-reduced-motion: reduce) {
-  html {
-    scroll-behavior: auto;
-  }
-}
+/* Smooth scrolling is done in JS for in-page links only, so keyboard focus
+   always lands on content that is already on screen. */
 
 body {
   margin: 0;
@@ -204,6 +199,15 @@ a {
 .reveal.armed:focus-within {
   opacity: 1;
   transform: none;
+}
+
+/* keyboard focus never waits for an animation */
+.reveal.armed:focus-within {
+  transition: none;
+}
+
+[tabindex='-1']:focus {
+  outline: none;
 }
 
 /* ---------- Entrance on load (pure CSS, ends visible even without JS) ---------- */
