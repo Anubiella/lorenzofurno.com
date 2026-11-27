@@ -5,7 +5,7 @@ export const site = {
   role: 'Web Developer',
   url: 'https://lorenzofurno.com',
   description:
-    'Lorenzo Furno — web developer. Front-end by origin, curious by nature: from interfaces down to servers and databases, with people at the centre.',
+    'Lorenzo Furno, web developer. Front-end by origin, curious by nature, with people at the centre of every project.',
   email: 'rathvelcar@libero.it',
   socials: [
     { label: 'GitHub', href: 'https://github.com/Anubiella', handle: '@Anubiella' },
@@ -14,22 +14,22 @@ export const site = {
 };
 
 export const hero = {
-  eyebrow: 'Lorenzo Furno — Web Developer',
+  eyebrow: 'Lorenzo Furno · Web Developer',
   lines: ['I started at the', 'surface.', 'Then curiosity', 'took me deeper.'],
   intro:
-    'Front-end developer by origin, problem-solver by habit. I build for the web from the interface down — through frameworks, servers and databases — wherever a project needs me to go.',
+    'Front-end developer by origin, problem-solver by habit. I build for the web from the interface down to the database, and wherever a project needs me in between.',
 };
 
 export const about = {
   title: 'People before clients.',
   paragraphs: [
-    'I put curiosity and care at the centre of what I do — and I offer them to the person first, the client second. Every project begins with someone’s wish, often before it has a shape. That’s where my work starts: making room for it, listening closely, and turning it into something real.',
+    'I put curiosity and care at the centre of what I do, and I offer them to the person first, the client second. Every project begins with someone’s wish, often before it has a shape. That’s where my work starts: listening until the wish becomes clear, then turning it into something real.',
     'And it doesn’t end at launch. I stay alongside the people I work with long after the site goes live, because a product is only finished when it keeps working for them.',
   ],
   principles: [
     {
       title: 'Welcome',
-      text: 'Every conversation starts open. No walls of jargon, no judgement — just the space to say what you have in mind.',
+      text: 'Every conversation starts open. You can say what you have in mind in your own words, without having to learn mine first.',
     },
     {
       title: 'Listen',
@@ -42,20 +42,20 @@ export const about = {
   ],
   offscreen: {
     title: 'Off-screen',
-    text: 'I’m drawn to people in every form they take — art, psychology, the stories behind how we think and feel. It’s the same curiosity that shapes my work: good software begins with understanding who it’s for.',
+    text: 'I’m drawn to people in every form they take, from art to psychology. It’s the same curiosity that shapes my work: good software begins with understanding who it’s for.',
   },
 };
 
 export const stack = {
   title: 'The descent.',
   intro:
-    'Every layer below was reached the same way: a project needed it, so I went and learned it. This is how deep it goes — so far.',
+    'Every layer below was reached the same way: a project needed it, so I went and learned it. This is how deep it goes, for now.',
   strata: [
     {
       depth: '+1',
       name: 'Before the code',
       kind: 'Design',
-      text: 'Where ideas get their shape. Interfaces sketched, prototyped and discussed before a single line is written.',
+      text: 'Where ideas get their shape. Interfaces get sketched and prototyped long before a single line is written.',
       items: ['Figma', 'Adobe Creative Cloud'],
     },
     {
@@ -69,21 +69,21 @@ export const stack = {
       depth: '−1',
       name: 'Frameworks',
       kind: 'Structure',
-      text: 'Components, conventions and rendering strategies — from fast content sites to full applications.',
+      text: 'From fast content sites to full applications, built with components and clear conventions.',
       items: ['Vue', 'Nuxt', 'Astro'],
     },
     {
       depth: '−2',
       name: 'Back end & data',
       kind: 'Persistence',
-      text: 'Where the data lives. Designing schemas, writing queries and wiring them up to the interface above.',
+      text: 'Where the data lives. I design the schemas and write the queries that feed the interface above.',
       items: ['SQL', 'PostgreSQL', 'APIs'],
     },
     {
       depth: '−∞',
       name: 'Wherever it’s needed',
       kind: 'Uncharted',
-      text: 'I don’t claim to master every layer. I do know how to reach them: with curiosity, the right questions and AI as a working partner, very little stays out of reach.',
+      text: 'I don’t claim to master every layer, but I know how to reach them. Curiosity gets me asking the right questions, and AI as a working partner helps me find the answers.',
       items: ['AI-assisted development'],
     },
   ],
@@ -91,5 +91,5 @@ export const stack = {
 
 export const contact = {
   title: 'Let’s talk.',
-  text: 'Have something in mind — even just a wish without a shape yet? Write to me. I’ll listen first.',
+  text: 'Have something in mind, even just a wish without a shape yet? Write to me. I’ll listen first.',
 };

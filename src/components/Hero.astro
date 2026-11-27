@@ -5,20 +5,20 @@ const [a, b, c, d] = hero.lines;
 
 <section id="top" class="hero" data-layer="Surface">
   <div class="wrap">
-    <p class="eyebrow mono reveal">{hero.eyebrow}</p>
+    <p class="eyebrow mono enter">{hero.eyebrow}</p>
 
     <h1 class="title serif">
-      <span class="line reveal" style="--delay: 0.05s">{a}</span>
-      <span class="line reveal" style="--delay: 0.15s"><em>{b}</em></span>
-      <span class="line indent reveal" style="--delay: 0.3s">{c}</span>
-      <span class="line indent reveal" style="--delay: 0.4s">{d}</span>
+      <span class="line enter" style="--delay: 0.05s">{a}</span>
+      <span class="line enter" style="--delay: 0.15s"><em>{b}</em></span>
+      <span class="line indent enter" style="--delay: 0.3s">{c}</span>
+      <span class="line indent enter" style="--delay: 0.4s">{d}</span>
     </h1>
 
     <div class="foot">
-      <a href="#about" class="cue mono reveal" style="--delay: 0.6s">
+      <a href="#about" class="cue mono enter" style="--delay: 0.6s">
         <span class="arrow" aria-hidden="true">↓</span> Scroll to descend
       </a>
-      <p class="intro reveal" style="--delay: 0.5s">{hero.intro}</p>
+      <p class="intro enter" style="--delay: 0.5s">{hero.intro}</p>
     </div>
   </div>
 
@@ -34,17 +34,17 @@ const [a, b, c, d] = hero.lines;
     display: flex;
     flex-direction: column;
     justify-content: center;
-    padding-block: clamp(3rem, 10vh, 7rem) clamp(7rem, 16vh, 10rem);
+    padding-block: clamp(2.5rem, 6svh, 6rem) clamp(5.5rem, 12svh, 8rem);
     overflow: hidden;
   }
 
   .eyebrow {
     color: var(--ink-faint);
-    margin-bottom: clamp(1.5rem, 4vh, 3rem);
+    margin-bottom: clamp(1.25rem, 3svh, 3rem);
   }
 
   .title {
-    font-size: clamp(3.1rem, 10.5vw, 9.5rem);
+    font-size: clamp(3.1rem, min(10.5vw, 13svh), 9.5rem);
     line-height: 0.92;
     letter-spacing: -0.03em;
   }
@@ -65,7 +65,7 @@ const [a, b, c, d] = hero.lines;
   .foot {
     display: grid;
     gap: 2rem;
-    margin-top: clamp(2.5rem, 7vh, 5rem);
+    margin-top: clamp(2rem, 5svh, 5rem);
   }
 
   .intro {

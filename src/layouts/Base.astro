@@ -55,8 +55,10 @@ const jsonLd = {
     <slot />
 
     <script>
-      const els = document.querySelectorAll<HTMLElement>('.reveal');
-      if ('IntersectionObserver' in window) {
+      // Arm only what starts below the fold: visible content is never hidden,
+      // and if this script fails the page simply shows everything.
+      const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if (!reduce && 'IntersectionObserver' in window) {
         const io = new IntersectionObserver(
           (entries) => {
             for (const entry of entries) {
@@ -68,9 +70,12 @@ const jsonLd = {
           },
           { rootMargin: '0px 0px -10% 0px', threshold: 0.1 },
         );
-        els.forEach((el) => io.observe(el));
-      } else {
-        els.forEach((el) => el.classList.add('is-visible'));
+        document.querySelectorAll<HTMLElement>('.reveal').forEach((el) => {
+          if (el.getBoundingClientRect().top > window.innerHeight) {
+            el.classList.add('armed');
+            io.observe(el);
+          }
+        });
       }
     </script>
   </body>

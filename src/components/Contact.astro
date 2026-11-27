@@ -7,7 +7,7 @@ const year = new Date().getFullYear();
 <section id="contact" class="contact" data-layer="Bedrock" aria-labelledby="contact-title">
   <div class="wrap">
     <header class="section-head">
-      <p class="label mono reveal">03 — Contact</p>
+      <p class="label mono reveal">03 / Contact</p>
       <div>
         <h2 id="contact-title" class="reveal">{contact.title}</h2>
         <p class="text reveal">{contact.text}</p>
@@ -61,6 +61,10 @@ const year = new Date().getFullYear();
 
   .section-head .label {
     color: var(--c-soft);
+  }
+
+  .contact :global(:focus-visible) {
+    outline-color: var(--c-accent);
   }
 
   .text {

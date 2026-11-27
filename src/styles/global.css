@@ -2,14 +2,14 @@
 :root {
   --paper: #f3efe6;
   --ink: #1b1a17;
-  --ink-soft: #57534b;
-  --ink-faint: #8b8579;
+  --ink-soft: #4f4b44;
+  --ink-faint: #6a655b;
   --rule: #d8d1c2;
-  --accent: #a8461f;
+  --accent: #9c3f1a;
   --stratum: #1b1a17; /* colour mixed into deeper layers */
   --bedrock: #1b1a17; /* the bottom of the page, dark in both themes */
   --bedrock-ink: #f3efe6;
-  --stratum-step: 3.5%;
+  --stratum-step: 2.5%;
 
   --col: 12rem; /* left label column on desktop */
   --col-gap: 2rem;
@@ -29,7 +29,7 @@
   --paper: #141311;
   --ink: #ece7dd;
   --ink-soft: #b3ac9f;
-  --ink-faint: #7d776c;
+  --ink-faint: #8f897d;
   --rule: #2e2b26;
   --accent: #e08a5f;
   --stratum: #000000;
@@ -43,7 +43,7 @@
     --paper: #141311;
     --ink: #ece7dd;
     --ink-soft: #b3ac9f;
-    --ink-faint: #7d776c;
+    --ink-faint: #8f897d;
     --rule: #2e2b26;
     --accent: #e08a5f;
     --stratum: #000000;
@@ -190,23 +190,42 @@ a {
   background-size: 100% 1px;
 }
 
-/* ---------- Reveal on scroll (only when JS is running) ---------- */
-html.js .reveal {
+/* ---------- Reveal on scroll ----------
+   Content is visible by default. The script adds .armed only to elements that start
+   below the fold, so if it never runs nothing stays hidden. */
+.reveal.armed {
   opacity: 0;
   transform: translateY(1.5rem);
   transition: opacity 1s var(--ease), transform 1s var(--ease);
   transition-delay: var(--delay, 0s);
 }
 
-html.js .reveal.is-visible {
+.reveal.armed.is-visible,
+.reveal.armed:focus-within {
   opacity: 1;
   transform: none;
 }
 
+/* ---------- Entrance on load (pure CSS, ends visible even without JS) ---------- */
+.enter {
+  animation: enter 1s var(--ease) both;
+  animation-delay: var(--delay, 0s);
+}
+
+@keyframes enter {
+  from {
+    opacity: 0;
+    transform: translateY(1.5rem);
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
-  html.js .reveal {
+  .reveal.armed {
     opacity: 1;
     transform: none;
     transition: none;
+  }
+  .enter {
+    animation: none;
   }
 }
