@@ -5,3 +5,7 @@ node_modules/
 .env
 .env.*
 npm-debug.log*
+
+# Local agent skills (installed via `npx skills`)
+.claude/skills/
+skills-lock.json
