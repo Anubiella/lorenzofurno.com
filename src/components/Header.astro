@@ -1,0 +1,138 @@
+---
+import { site } from '../data/site';
+
+const links = [
+  { href: '#about', label: 'About' },
+  { href: '#stack', label: 'Stack' },
+  { href: '#contact', label: 'Contact' },
+];
+---
+
+<header class="header">
+  <div class="wrap bar">
+    <a href="#top" class="brand serif" aria-label={`${site.name}, back to top`}>
+      Lorenzo <em>Furno</em>
+    </a>
+
+    <nav aria-label="Main">
+      <ul role="list" class="nav">
+        {links.map((l) => (
+          <li><a class="link mono" href={l.href}>{l.label}</a></li>
+        ))}
+      </ul>
+    </nav>
+
+    <button class="theme" type="button" aria-label="Toggle colour theme" title="Toggle colour theme">
+      <span class="dot" aria-hidden="true"></span>
+    </button>
+  </div>
+</header>
+
+<script>
+  const btn = document.querySelector<HTMLButtonElement>('.theme');
+  const root = document.documentElement;
+  const media = window.matchMedia('(prefers-color-scheme: dark)');
+
+  const current = () =>
+    (root.dataset.theme as 'light' | 'dark' | undefined) ?? (media.matches ? 'dark' : 'light');
+
+  const sync = () => btn?.setAttribute('aria-pressed', String(current() === 'dark'));
+
+  btn?.addEventListener('click', () => {
+    const next = current() === 'dark' ? 'light' : 'dark';
+    root.dataset.theme = next;
+    try {
+      localStorage.setItem('theme', next);
+    } catch {}
+    sync();
+  });
+
+  media.addEventListener('change', sync);
+  sync();
+</script>
+
+<style>
+  .header {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    background: color-mix(in srgb, var(--paper) 82%, transparent);
+    backdrop-filter: blur(12px) saturate(1.2);
+    -webkit-backdrop-filter: blur(12px) saturate(1.2);
+    border-bottom: 1px solid color-mix(in srgb, var(--rule) 60%, transparent);
+  }
+
+  .bar {
+    display: flex;
+    align-items: center;
+    gap: 1.25rem;
+    height: 4rem;
+  }
+
+  .brand {
+    font-size: 1.5rem;
+    line-height: 1;
+    margin-right: auto;
+  }
+
+  .brand em {
+    color: var(--accent);
+  }
+
+  .nav {
+    display: flex;
+    gap: clamp(0.9rem, 3vw, 2.25rem);
+  }
+
+  .nav a {
+    color: var(--ink-soft);
+  }
+
+  .nav a:hover {
+    color: var(--ink);
+  }
+
+  .theme {
+    display: grid;
+    place-items: center;
+    width: 2.25rem;
+    height: 2.25rem;
+    padding: 0;
+    border: 1px solid var(--rule);
+    border-radius: 50%;
+    background: transparent;
+    color: var(--ink);
+    cursor: pointer;
+    transition: border-color 0.3s var(--ease);
+  }
+
+  .theme:hover {
+    border-color: var(--ink);
+  }
+
+  /* half-filled circle: rotates on theme change */
+  .dot {
+    width: 0.95rem;
+    height: 0.95rem;
+    border-radius: 50%;
+    border: 1.5px solid currentColor;
+    background: linear-gradient(90deg, currentColor 50%, transparent 50%);
+    transition: transform 0.6s var(--ease);
+  }
+
+  :global(:root[data-theme='dark']) .dot {
+    transform: rotate(180deg);
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :global(:root:not([data-theme='light'])) .dot {
+      transform: rotate(180deg);
+    }
+  }
+
+  @media (max-width: 30rem) {
+    .brand em {
+      display: none;
+    }
+  }
+</style>

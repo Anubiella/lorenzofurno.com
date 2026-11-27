@@ -1,0 +1,159 @@
+---
+import { stack } from '../data/site';
+const last = stack.strata.length - 1;
+---
+
+<section id="stack" class="stack" aria-labelledby="stack-title">
+  <div class="wrap">
+    <header class="section-head">
+      <p class="label mono reveal">02 — Stack</p>
+      <div>
+        <h2 id="stack-title" class="reveal">{stack.title}</h2>
+        <p class="intro reveal">{stack.intro}</p>
+      </div>
+    </header>
+  </div>
+
+  <ol role="list" class="strata">
+    {stack.strata.map((s, i) => (
+      <li
+        class:list={['stratum', { above: i === 0, abyss: i === last }]}
+        style={`--level: ${i}`}
+        data-layer={s.name}
+      >
+        <div class="wrap row reveal">
+          <div class="depth">
+            <span class="serif d">{s.depth}</span>
+            <span class="mono kind">{s.kind}</span>
+          </div>
+          <div class="info">
+            <h3 class="serif">{s.name}</h3>
+            <p>{s.text}</p>
+          </div>
+          <ul role="list" class="items">
+            {s.items.map((item) => <li class="mono">{item}</li>)}
+          </ul>
+        </div>
+      </li>
+    ))}
+  </ol>
+</section>
+
+<style>
+  .stack {
+    padding-top: clamp(5rem, 14vw, 11rem);
+  }
+
+  .intro {
+    margin-top: 1.5rem;
+    max-width: 36rem;
+    color: var(--ink-soft);
+    font-size: clamp(1.05rem, 1rem + 0.3vw, 1.25rem);
+  }
+
+  .strata {
+    margin: 0;
+  }
+
+  /* Each layer is a little deeper (darker) than the one above */
+  .stratum {
+    --shade: calc(var(--level) * var(--stratum-step));
+    background: color-mix(in srgb, var(--stratum) var(--shade), var(--paper));
+    border-top: 1px solid color-mix(in srgb, var(--ink) calc(10% + var(--level) * 3%), transparent);
+  }
+
+  .stratum.above {
+    background: transparent;
+    border-top-style: dashed;
+  }
+
+  .row {
+    display: grid;
+    gap: 1.25rem var(--col-gap);
+    padding-block: clamp(2.5rem, 6vw, 4.5rem);
+  }
+
+  .depth {
+    display: flex;
+    align-items: baseline;
+    gap: 1rem;
+  }
+
+  .d {
+    font-size: clamp(2.5rem, 5vw, 4rem);
+    line-height: 1;
+    color: var(--accent);
+    font-variant-numeric: tabular-nums;
+    min-width: 2.5ch;
+  }
+
+  .kind {
+    color: var(--ink-faint);
+  }
+
+  .info h3 {
+    font-size: clamp(1.9rem, 3.5vw, 2.75rem);
+    line-height: 1.05;
+    margin-bottom: 0.75rem;
+  }
+
+  .info p {
+    color: var(--ink-soft);
+    max-width: 32rem;
+  }
+
+  .items {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    align-content: start;
+  }
+
+  .items li {
+    padding: 0.45rem 0.8rem;
+    border: 1px solid color-mix(in srgb, var(--ink) 18%, transparent);
+    border-radius: 999px;
+    text-transform: none;
+    letter-spacing: 0.01em;
+    font-size: 0.8rem;
+    color: var(--ink);
+    background: color-mix(in srgb, var(--paper) 55%, transparent);
+    transition: border-color 0.3s var(--ease), transform 0.3s var(--ease);
+  }
+
+  .items li:hover {
+    border-color: var(--accent);
+    transform: translateY(-2px);
+  }
+
+  /* The last layer: open-ended, fades into the unknown */
+  .abyss {
+    background: linear-gradient(
+      to bottom,
+      color-mix(in srgb, var(--stratum) var(--shade), var(--paper)),
+      color-mix(in srgb, var(--stratum) calc(var(--shade) + 6%), var(--paper))
+    );
+  }
+
+  .abyss .info h3 {
+    font-style: italic;
+  }
+
+  .abyss .items li {
+    border-style: dashed;
+  }
+
+  @media (min-width: 56rem) {
+    .row {
+      grid-template-columns: var(--col) minmax(0, 1fr) minmax(0, 18rem);
+      align-items: start;
+    }
+    .depth {
+      flex-direction: column;
+      gap: 0.6rem;
+    }
+    .items {
+      justify-content: flex-end;
+    }
+  }
+</style>

@@ -1,0 +1,139 @@
+---
+import { about } from '../data/site';
+---
+
+<section id="about" class="about" data-layer="People" aria-labelledby="about-title">
+  <div class="wrap">
+    <header class="section-head">
+      <p class="label mono reveal">01 — About</p>
+      <h2 id="about-title" class="reveal">{about.title}</h2>
+    </header>
+
+    <div class="body">
+      <div class="text">
+        {about.paragraphs.map((p, i) => (
+          <p class:list={['reveal', { lead: i === 0 }]}>{p}</p>
+        ))}
+      </div>
+
+      <ol role="list" class="principles">
+        {about.principles.map((pr, i) => (
+          <li class="reveal" style={`--delay: ${i * 0.1}s`}>
+            <span class="num mono">0{i + 1}</span>
+            <h3 class="serif">{pr.title}</h3>
+            <p>{pr.text}</p>
+          </li>
+        ))}
+      </ol>
+
+      <aside class="offscreen reveal">
+        <p class="mono">{about.offscreen.title}</p>
+        <p class="serif quote">{about.offscreen.text}</p>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<style>
+  .about {
+    padding-block: clamp(5rem, 14vw, 11rem);
+  }
+
+  .body {
+    display: grid;
+    gap: clamp(3rem, 7vw, 6rem) var(--col-gap);
+  }
+
+  .text {
+    display: grid;
+    gap: 1.5rem;
+    max-width: 44rem;
+  }
+
+  .text p {
+    color: var(--ink-soft);
+  }
+
+  .text .lead {
+    color: var(--ink);
+    font-size: clamp(1.2rem, 1rem + 0.8vw, 1.6rem);
+    line-height: 1.45;
+    letter-spacing: -0.01em;
+  }
+
+  .principles {
+    display: grid;
+    border-top: 1px solid var(--rule);
+  }
+
+  .principles li {
+    display: grid;
+    grid-template-columns: 3rem 1fr;
+    column-gap: 1rem;
+    row-gap: 0.5rem;
+    align-content: start;
+    padding-block: 1.75rem;
+    border-bottom: 1px solid var(--rule);
+  }
+
+  .num {
+    color: var(--accent);
+    padding-top: 0.6rem;
+  }
+
+  .principles h3 {
+    font-size: clamp(2rem, 4vw, 2.75rem);
+    line-height: 1;
+  }
+
+  .principles p {
+    grid-column: 2;
+    color: var(--ink-soft);
+    max-width: 30rem;
+  }
+
+  .offscreen {
+    display: grid;
+    gap: 1rem;
+    max-width: 48rem;
+  }
+
+  .offscreen .mono {
+    color: var(--ink-faint);
+  }
+
+  .quote {
+    font-size: clamp(1.6rem, 1.2rem + 1.6vw, 2.6rem);
+    line-height: 1.2;
+    font-style: italic;
+  }
+
+  @media (min-width: 56rem) {
+    .body {
+      grid-template-columns: var(--col) minmax(0, 1fr);
+    }
+    .body > * {
+      grid-column: 2;
+    }
+    .principles {
+      grid-template-columns: repeat(3, 1fr);
+      border-top: 0;
+    }
+    .principles li {
+      grid-template-columns: 1fr;
+      padding: 1.75rem 2rem 2rem 0;
+      border-bottom: 0;
+      border-top: 1px solid var(--rule);
+      margin-right: 2rem;
+    }
+    .principles li:last-child {
+      margin-right: 0;
+    }
+    .principles p {
+      grid-column: 1;
+    }
+    .num {
+      padding-top: 0;
+    }
+  }
+</style>

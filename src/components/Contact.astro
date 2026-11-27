@@ -1,0 +1,166 @@
+---
+import { contact, site } from '../data/site';
+const [user, domain] = site.email.split('@');
+const year = new Date().getFullYear();
+---
+
+<section id="contact" class="contact" data-layer="Bedrock" aria-labelledby="contact-title">
+  <div class="wrap">
+    <header class="section-head">
+      <p class="label mono reveal">03 — Contact</p>
+      <div>
+        <h2 id="contact-title" class="reveal">{contact.title}</h2>
+        <p class="text reveal">{contact.text}</p>
+      </div>
+    </header>
+
+    <div class="grid">
+      <a class="email serif reveal" href={`mailto:${site.email}`}>
+        <span>{user}</span><span class="at">@</span><wbr /><span>{domain}</span>
+        <span class="arrow" aria-hidden="true">→</span>
+      </a>
+
+      <ul role="list" class="socials reveal">
+        {site.socials.map((s) => (
+          <li>
+            <a href={s.href} target="_blank" rel="noopener me">
+              <span class="mono name">{s.label}</span>
+              <span class="handle">{s.handle}</span>
+              <span class="ext" aria-hidden="true">↗</span>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </div>
+
+  <footer class="wrap footer">
+    <p class="mono">© {year} {site.name}</p>
+    <p class="mono">Designed &amp; built from the surface down</p>
+    <a class="mono link" href="#top">Back to the surface ↑</a>
+  </footer>
+</section>
+
+<style>
+  .contact {
+    /* inverted colours: the bottom of the descent */
+    --c-bg: var(--bedrock);
+    --c-fg: var(--bedrock-ink);
+    --c-soft: color-mix(in srgb, var(--c-fg) 62%, var(--c-bg));
+    --c-rule: color-mix(in srgb, var(--c-fg) 18%, var(--c-bg));
+    --c-accent: #e08a5f;
+    background: var(--c-bg);
+    color: var(--c-fg);
+    padding-top: clamp(5rem, 14vw, 11rem);
+  }
+
+  .contact :global(::selection) {
+    background: var(--c-accent);
+    color: var(--c-bg);
+  }
+
+  .section-head .label {
+    color: var(--c-soft);
+  }
+
+  .text {
+    margin-top: 1.5rem;
+    max-width: 34rem;
+    color: var(--c-soft);
+    font-size: clamp(1.05rem, 1rem + 0.3vw, 1.25rem);
+  }
+
+  .grid {
+    display: grid;
+    gap: 3rem var(--col-gap);
+  }
+
+  .email {
+    display: inline-flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    font-size: clamp(2rem, 6.5vw, 5.5rem);
+    line-height: 1.05;
+    letter-spacing: -0.02em;
+    word-break: break-word;
+    border-bottom: 1px solid var(--c-rule);
+    padding-bottom: 1.5rem;
+    transition: color 0.4s var(--ease), border-color 0.4s var(--ease);
+  }
+
+  .email .at {
+    font-style: italic;
+    color: var(--c-accent);
+  }
+
+  .email .arrow {
+    margin-left: auto;
+    padding-left: 1rem;
+    font-family: var(--font-sans);
+    font-size: 0.5em;
+    transition: transform 0.5s var(--ease);
+  }
+
+  .email:hover {
+    border-color: var(--c-fg);
+  }
+
+  .email:hover .arrow {
+    transform: translateX(0.4em);
+  }
+
+  .socials {
+    display: grid;
+  }
+
+  .socials a {
+    display: grid;
+    grid-template-columns: 7rem 1fr auto;
+    align-items: baseline;
+    gap: 1rem;
+    padding-block: 1.1rem;
+    border-bottom: 1px solid var(--c-rule);
+    transition: padding 0.4s var(--ease);
+  }
+
+  .socials .name {
+    color: var(--c-soft);
+  }
+
+  .socials .ext {
+    transition: transform 0.4s var(--ease), color 0.3s var(--ease);
+  }
+
+  .socials a:hover {
+    padding-left: 0.5rem;
+  }
+
+  .socials a:hover .ext {
+    color: var(--c-accent);
+    transform: translate(2px, -2px);
+  }
+
+  @media (min-width: 56rem) {
+    .grid {
+      grid-template-columns: var(--col) minmax(0, 1fr);
+    }
+    .grid > * {
+      grid-column: 2;
+    }
+  }
+
+  .footer {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 0.75rem 2rem;
+    margin-top: clamp(5rem, 12vw, 9rem);
+    padding-block: 2rem;
+    border-top: 1px solid var(--c-rule);
+    color: var(--c-soft);
+  }
+
+  .footer a:hover {
+    color: var(--c-fg);
+  }
+</style>

@@ -1,0 +1,117 @@
+---
+// Fixed indicator showing how "deep" the reader is and which layer they are in.
+---
+
+<div class="meter" aria-hidden="true">
+  <div class="track"><div class="fill"></div></div>
+  <p class="mono readout">
+    <span class="value">000</span>&thinsp;m <span class="sep">·</span> <span class="layer">Surface</span>
+  </p>
+</div>
+
+<script>
+  const MAX_DEPTH = 120; // metres at the very bottom of the page
+  const meter = document.querySelector<HTMLElement>('.meter');
+  const value = meter?.querySelector<HTMLElement>('.value');
+  const layer = meter?.querySelector<HTMLElement>('.layer');
+  const layers = Array.from(document.querySelectorAll<HTMLElement>('[data-layer]'));
+
+  let ticking = false;
+
+  const update = () => {
+    ticking = false;
+    if (!meter || !value || !layer) return;
+
+    const max = document.documentElement.scrollHeight - window.innerHeight;
+    const progress = max > 0 ? Math.min(1, Math.max(0, window.scrollY / max)) : 0;
+    const depth = Math.round(progress * MAX_DEPTH);
+
+    value.textContent = (depth === 0 ? '' : '−') + String(depth).padStart(3, '0');
+    meter.style.setProperty('--progress', String(progress));
+
+    const probe = window.innerHeight * 0.45;
+    let current = layers[0]?.dataset.layer ?? '';
+    for (const el of layers) {
+      if (el.getBoundingClientRect().top <= probe) current = el.dataset.layer ?? current;
+    }
+    if (layer.textContent !== current) layer.textContent = current;
+
+    meter.classList.toggle('on-bedrock', current === 'Bedrock');
+    meter.classList.toggle('visible', window.scrollY > 40);
+  };
+
+  const onScroll = () => {
+    if (!ticking) {
+      ticking = true;
+      requestAnimationFrame(update);
+    }
+  };
+
+  window.addEventListener('scroll', onScroll, { passive: true });
+  window.addEventListener('resize', onScroll);
+  update();
+</script>
+
+<style>
+  .meter {
+    position: fixed;
+    right: clamp(1rem, 2.5vw, 2rem);
+    bottom: clamp(1rem, 3vh, 2rem);
+    z-index: 40;
+    display: flex;
+    align-items: flex-end;
+    gap: 0.75rem;
+    color: var(--ink-faint);
+    opacity: 0;
+    transform: translateY(0.5rem);
+    transition: opacity 0.5s var(--ease), transform 0.5s var(--ease), color 0.4s var(--ease);
+    pointer-events: none;
+  }
+
+  .meter.visible {
+    opacity: 1;
+    transform: none;
+  }
+
+  .meter.on-bedrock {
+    color: color-mix(in srgb, var(--bedrock-ink) 60%, var(--bedrock));
+  }
+
+  .readout {
+    writing-mode: vertical-rl;
+    transform: rotate(180deg);
+    white-space: nowrap;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .value {
+    color: var(--accent);
+  }
+
+  .on-bedrock .value {
+    color: #e08a5f;
+  }
+
+  .track {
+    position: relative;
+    width: 1px;
+    height: 7rem;
+    background: currentColor;
+    opacity: 0.5;
+  }
+
+  .fill {
+    position: absolute;
+    inset: 0 0 auto 0;
+    height: calc(var(--progress, 0) * 100%);
+    background: var(--accent);
+    width: 3px;
+    left: -1px;
+  }
+
+  @media (max-width: 40rem) {
+    .meter {
+      display: none;
+    }
+  }
+</style>
