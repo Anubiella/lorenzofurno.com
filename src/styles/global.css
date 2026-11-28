@@ -39,6 +39,7 @@
   --track-l: -0.028em;
 
   --gutter: clamp(1rem, 4vw, 3rem);
+  --meter-w: 2rem; /* the depth meter's footprint */
   --max: 78rem;
   --ease: cubic-bezier(0.22, 1, 0.36, 1);
 
@@ -80,6 +81,15 @@
     --layer-4-end: #040a20;
     --bedrock: #030819;
     color-scheme: dark;
+  }
+}
+
+/* The depth meter (visible from 40rem) lives in the page's side margin: from that width
+   the margin is never narrower than the meter plus breathing room on both sides, so
+   no content can run under it. Margins stay equal left and right. */
+@media (min-width: 40rem) {
+  :root {
+    --gutter: clamp(calc(var(--meter-w) + 1.5rem), 5vw, 4.5rem);
   }
 }
 

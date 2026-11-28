@@ -58,7 +58,10 @@
 <style>
   .meter {
     position: fixed;
-    right: clamp(1rem, 2.5vw, 2rem);
+    /* centred in the side margin's lane (see --gutter in global.css) */
+    right: calc(var(--gutter) / 2 - var(--meter-w) / 2);
+    width: var(--meter-w);
+    justify-content: center;
     bottom: clamp(1rem, 3vh, 2rem);
     z-index: 40;
     display: flex;
