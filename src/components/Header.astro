@@ -3,7 +3,9 @@ import { site } from '../data/site';
 
 const links = [
   { href: '#about', label: 'About' },
+  { href: '#process', label: 'Process' },
   { href: '#stack', label: 'Stack' },
+  { href: '#questions', label: 'FAQ' },
   { href: '#contact', label: 'Contact' },
 ];
 ---
@@ -14,8 +16,18 @@ const links = [
       Lorenzo <span class="deep">Furno</span>
     </a>
 
-    <nav aria-label="Main">
-      <ul role="list" class="nav">
+    <nav class="site-nav" aria-label="Main">
+      <!-- shown only on narrow screens, and only once JS runs: without JS the links stay visible -->
+      <button
+        class="menu-toggle mono hit"
+        type="button"
+        aria-expanded="false"
+        aria-controls="nav-list"
+      >
+        <span class="menu-label">Menu</span>
+      </button>
+
+      <ul role="list" class="nav" id="nav-list">
         {links.map((l) => (
           <li><a class="link mono hit" href={l.href}>{l.label}</a></li>
         ))}
@@ -29,6 +41,7 @@ const links = [
 </header>
 
 <script>
+  // ---- theme toggle ----
   const btn = document.querySelector<HTMLButtonElement>('.theme');
   const root = document.documentElement;
   const media = window.matchMedia('(prefers-color-scheme: dark)');
@@ -49,6 +62,36 @@ const links = [
 
   media.addEventListener('change', sync);
   sync();
+
+  // ---- menu (narrow screens) ----
+  const nav = document.querySelector<HTMLElement>('.site-nav');
+  const toggle = nav?.querySelector<HTMLButtonElement>('.menu-toggle');
+  const label = toggle?.querySelector<HTMLElement>('.menu-label');
+  const wide = window.matchMedia('(min-width: 44rem)');
+
+  const setOpen = (open: boolean, { returnFocus = false } = {}) => {
+    if (!nav || !toggle) return;
+    nav.toggleAttribute('data-open', open);
+    toggle.setAttribute('aria-expanded', String(open));
+    if (label) label.textContent = open ? 'Close' : 'Menu';
+    if (!open && returnFocus) toggle.focus();
+  };
+
+  toggle?.addEventListener('click', () => setOpen(toggle.getAttribute('aria-expanded') !== 'true'));
+
+  // a link was chosen: close (the page's own handler does the scrolling)
+  nav?.querySelectorAll('.nav a').forEach((a) => a.addEventListener('click', () => setOpen(false)));
+
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && nav?.hasAttribute('data-open')) setOpen(false, { returnFocus: true });
+  });
+
+  document.addEventListener('click', (e) => {
+    if (nav?.hasAttribute('data-open') && !nav.contains(e.target as Node)) setOpen(false);
+  });
+
+  // growing past the breakpoint shows the inline links again
+  wide.addEventListener('change', () => setOpen(false));
 </script>
 
 <style>
@@ -84,7 +127,7 @@ const links = [
 
   .nav {
     display: flex;
-    gap: clamp(0.9rem, 3vw, 2.25rem);
+    gap: clamp(0.9rem, 2.6vw, 2.25rem);
   }
 
   .nav a {
@@ -95,7 +138,59 @@ const links = [
     color: var(--ink);
   }
 
+  .menu-toggle {
+    display: none;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: var(--ink);
+    cursor: pointer;
+  }
+
+  /* Narrow screens, JS running: the links fold into a panel under the bar */
+  @media (max-width: 43.99rem) {
+    :global(html.js) .menu-toggle {
+      display: inline-flex;
+    }
+
+    :global(html.js) .nav {
+      display: none;
+    }
+
+    :global(html.js) .site-nav[data-open] .nav {
+      position: absolute;
+      top: 100%;
+      left: 0;
+      right: 0;
+      display: grid;
+      gap: 0;
+      padding: 0.5rem var(--gutter) 1.5rem;
+      background: var(--paper);
+      border-bottom: 1px solid var(--rule);
+      box-shadow: 0 1.5rem 2rem -1.5rem color-mix(in srgb, var(--ink) 35%, transparent);
+    }
+
+    :global(html.js) .site-nav[data-open] .nav a {
+      display: block;
+      padding-block: 0.7rem;
+      border-bottom: 1px solid var(--rule);
+      font-family: var(--font-display);
+      font-size: 1.75rem;
+      font-weight: 500;
+      font-stretch: 88%;
+      letter-spacing: var(--track-l);
+      text-transform: none;
+      color: var(--ink);
+      background: none;
+    }
+
+    :global(html.js) .site-nav[data-open] li:last-child a {
+      border-bottom: 0;
+    }
+  }
+
   .theme {
+    position: relative;
     display: grid;
     place-items: center;
     width: 2.25rem;
@@ -109,15 +204,11 @@ const links = [
     transition: border-color 0.3s var(--ease);
   }
 
-  /* 36px circle, 44px to a finger */
-  .theme {
-    position: relative;
-  }
-
+  /* 36px circle, a 46px target to a finger */
   .theme::after {
     content: '';
     position: absolute;
-    inset: calc((100% - 46px) / 2); /* always a 46px target, whatever the circle's size */
+    inset: calc((100% - 46px) / 2);
   }
 
   .theme:hover {
@@ -146,16 +237,7 @@ const links = [
 
   @media (max-width: 30rem) {
     .bar {
-      gap: 0.75rem;
-    }
-    .nav {
-      gap: 0.75rem;
-    }
-  }
-
-  @media (max-width: 22rem) {
-    .brand .deep {
-      display: none;
+      gap: 1rem;
     }
   }
 </style>
