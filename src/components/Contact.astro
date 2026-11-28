@@ -4,7 +4,7 @@ const [user, domain] = site.email.split('@');
 const year = new Date().getFullYear();
 ---
 
-<section id="contact" class="contact" data-layer="Bedrock" aria-labelledby="contact-title">
+<section id="contact" class="contact" data-layer="Bedrock" data-under aria-labelledby="contact-title">
   <div class="wrap">
     <header class="section-head">
       <p class="label mono reveal">03 / Contact</p>
@@ -48,7 +48,7 @@ const year = new Date().getFullYear();
     --c-fg: var(--bedrock-ink);
     --c-soft: color-mix(in srgb, var(--c-fg) 62%, var(--c-bg));
     --c-rule: color-mix(in srgb, var(--c-fg) 18%, var(--c-bg));
-    --c-accent: #e08a5f;
+    --c-accent: #a9bcf2; /* a light cobalt tint: same hue, readable on the deep blue */
     background: var(--c-bg);
     color: var(--c-fg);
     padding-top: clamp(5rem, 14vw, 11rem);

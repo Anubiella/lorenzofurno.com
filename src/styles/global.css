@@ -1,15 +1,27 @@
 /* ---------- Tokens ---------- */
 :root {
-  --paper: #f3efe6;
-  --ink: #1b1a17;
-  --ink-soft: #44403a;
-  --ink-faint: #6a655b;
-  --rule: #d8d1c2;
-  --accent: #9c3f1a;
-  --stratum: #1b1a17; /* colour mixed into deeper layers */
-  --bedrock: #1b1a17; /* the bottom of the page, dark in both themes */
-  --bedrock-ink: #f3efe6;
-  --stratum-step: 2.5%;
+  /* Palette "Cobalt on sand" (dealt by taste-skill for an agency/service page):
+     sand paper and one cobalt for text, drawings and solid shapes. No black, no second hue. */
+  --paper: #e6dbc7;
+  --ink: #062b8a;
+  --ink-soft: #062b8a; /* two-tone: one cobalt for all text, hierarchy by size and weight */
+  --ink-faint: #2a4a9c;
+  --rule: color-mix(in srgb, #062b8a 22%, #e6dbc7);
+  --accent: #062b8a;
+  --accent-ink: #e6dbc7;
+  --stratum: #062b8a; /* colour mixed into the hero's layer lines */
+
+  /* The descent: front-end layers stay on sand, from the back end down we are under water */
+  --layer-0: transparent;
+  --layer-1: #ddd0b9;
+  --layer-2: #d4cdc2;
+  --layer-3: #153a90;
+  --layer-4: #062b8a;
+  --layer-4-end: #041f66;
+  --under-ink: #e6dbc7;
+  --under-soft: #e6dbc7;
+  --bedrock: #03174f; /* the bottom of the page */
+  --bedrock-ink: #e6dbc7;
 
   --col: 12rem; /* left label column on desktop */
   --col-gap: 2rem;
@@ -34,29 +46,39 @@
 }
 
 :root[data-theme='dark'] {
-  --paper: #141311;
-  --ink: #ece7dd;
-  --ink-soft: #b3ac9f;
-  --ink-faint: #8f897d;
-  --rule: #2e2b26;
-  --accent: #e08a5f;
+  --paper: #0a1a45;
+  --ink: #e6dbc7;
+  --ink-soft: #c9c3cf;
+  --ink-faint: #a7aab6;
+  --rule: color-mix(in srgb, #e6dbc7 16%, #0a1a45);
+  --accent: #e6dbc7;
+  --accent-ink: #0a1a45;
   --stratum: #000000;
-  --bedrock: #070606;
-  --stratum-step: 9%;
+  --layer-1: #09173e;
+  --layer-2: #081538;
+  --layer-3: #071231;
+  --layer-4: #050e29;
+  --layer-4-end: #040a20;
+  --bedrock: #030819;
   color-scheme: dark;
 }
 
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme='light']) {
-    --paper: #141311;
-    --ink: #ece7dd;
-    --ink-soft: #b3ac9f;
-    --ink-faint: #8f897d;
-    --rule: #2e2b26;
-    --accent: #e08a5f;
+    --paper: #0a1a45;
+    --ink: #e6dbc7;
+    --ink-soft: #c9c3cf;
+    --ink-faint: #a7aab6;
+    --rule: color-mix(in srgb, #e6dbc7 16%, #0a1a45);
+    --accent: #e6dbc7;
+    --accent-ink: #0a1a45;
     --stratum: #000000;
-    --bedrock: #070606;
-    --stratum-step: 9%;
+    --layer-1: #09173e;
+    --layer-2: #081538;
+    --layer-3: #071231;
+    --layer-4: #050e29;
+    --layer-4-end: #040a20;
+    --bedrock: #030819;
     color-scheme: dark;
   }
 }

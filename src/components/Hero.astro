@@ -58,8 +58,16 @@ const [a, b, c, d] = hero.lines;
     white-space: nowrap;
   }
 
+  /* two-tone emphasis: a solid cobalt slab with sand type */
   .accent {
-    color: var(--accent);
+    /* a band from just above the ascenders to just under the baseline, so the
+       slab never covers the tightly set lines above and below */
+    background: linear-gradient(var(--accent), var(--accent)) no-repeat;
+    background-size: 100% 0.86em;
+    background-position: 0 0.17em;
+    color: var(--accent-ink);
+    padding: 0 0.08em 0 0.05em;
+    margin-left: -0.05em;
   }
 
   /* the second sentence is "deeper": narrow and heavy, pressed on load.

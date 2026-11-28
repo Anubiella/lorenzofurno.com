@@ -29,14 +29,17 @@
     value.textContent = (depth === 0 ? '' : '−') + String(depth).padStart(3, '0');
     meter.style.setProperty('--progress', String(progress));
 
-    const probe = window.innerHeight * 0.45;
-    let current = layers[0]?.dataset.layer ?? '';
+    // the meter sits at the bottom of the screen: read the layer under it
+    const probe = window.innerHeight * 0.85;
+    let currentEl = layers[0];
     for (const el of layers) {
-      if (el.getBoundingClientRect().top <= probe) current = el.dataset.layer ?? current;
+      if (el.getBoundingClientRect().top <= probe) currentEl = el;
     }
+    const current = currentEl?.dataset.layer ?? '';
     if (layer.textContent !== current) layer.textContent = current;
 
-    meter.classList.toggle('on-bedrock', current === 'Bedrock');
+    // under water (back-end layers, bedrock) the meter switches to sand
+    meter.classList.toggle('on-dark', currentEl?.hasAttribute('data-under') ?? false);
     meter.classList.toggle('visible', window.scrollY > 40);
   };
 
@@ -73,8 +76,8 @@
     transform: none;
   }
 
-  .meter.on-bedrock {
-    color: color-mix(in srgb, var(--bedrock-ink) 60%, var(--bedrock));
+  .meter.on-dark {
+    color: var(--under-soft);
   }
 
   .readout {
@@ -88,8 +91,12 @@
     color: var(--accent);
   }
 
-  .on-bedrock .value {
-    color: #e08a5f;
+  .on-dark .value {
+    color: var(--under-ink);
+  }
+
+  .on-dark .fill {
+    background: var(--under-ink);
   }
 
   .track {

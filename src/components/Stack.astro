@@ -1,6 +1,8 @@
 ---
 import { stack } from '../data/site';
 const last = stack.strata.length - 1;
+// from this layer down (the back end) we are under water: the palette inverts
+const WATERLINE = 3;
 ---
 
 <section id="stack" class="stack" aria-labelledby="stack-title">
@@ -17,9 +19,10 @@ const last = stack.strata.length - 1;
   <ol role="list" class="strata">
     {stack.strata.map((s, i) => (
       <li
-        class:list={['stratum', { above: i === 0, abyss: i === last }]}
-        style={`--level: ${i}`}
+        class:list={['stratum', { above: i === 0, abyss: i === last, under: i >= WATERLINE }]}
+        style={`--level: ${i}; --bg: var(--layer-${i})`}
         data-layer={s.name}
+        data-under={i >= WATERLINE ? '' : undefined}
       >
         <div class="wrap row reveal">
           <div class="depth">
@@ -55,16 +58,26 @@ const last = stack.strata.length - 1;
     margin: 0;
   }
 
-  /* Each layer is a little deeper (darker) than the one above */
+  /* Each layer has its own ground, a little deeper than the one above */
   .stratum {
-    --shade: calc(var(--level) * var(--stratum-step));
-    background: color-mix(in srgb, var(--stratum) var(--shade), var(--paper));
-    border-top: 1px solid color-mix(in srgb, var(--ink) calc(10% + var(--level) * 3%), transparent);
+    background: var(--bg);
+    border-top: 1px solid var(--rule);
   }
 
   .stratum.above {
-    background: transparent;
     border-top-style: dashed;
+  }
+
+  /* Under the waterline the layer inverts: sand type on cobalt.
+     Re-pointing the tokens here lets every child follow. */
+  .under {
+    --ink: var(--under-ink);
+    --ink-soft: var(--under-soft);
+    --ink-faint: var(--under-soft);
+    --accent: var(--under-ink);
+    --paper: var(--bg);
+    --rule: color-mix(in srgb, var(--under-ink) 20%, var(--bg));
+    color: var(--ink);
   }
 
   .row {
@@ -139,11 +152,7 @@ const last = stack.strata.length - 1;
 
   /* The last layer: open-ended, fades into the unknown */
   .abyss {
-    background: linear-gradient(
-      to bottom,
-      color-mix(in srgb, var(--stratum) var(--shade), var(--paper)),
-      color-mix(in srgb, var(--stratum) calc(var(--shade) + 6%), var(--paper))
-    );
+    background: linear-gradient(to bottom, var(--layer-4), var(--layer-4-end));
   }
 
   .abyss .items li {

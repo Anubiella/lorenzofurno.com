@@ -17,7 +17,7 @@ export const hero = {
   eyebrow: 'Lorenzo Furno · Web Developer',
   lines: ['I started at the', 'surface.', 'Then curiosity', 'took me deeper.'],
   intro:
-    'Front-end developer by origin, problem-solver by habit. I build for the web from the interface down to the database, and wherever a project needs me in between.',
+    'Front-end developer by origin, problem-solver by habit. I\u00a0build for the web from the interface down to the database, and wherever a project needs me in between.',
 };
 
 export const about = {
