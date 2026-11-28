@@ -19,6 +19,16 @@ npm run preview  # serve the build locally
 All copy lives in [`src/data/site.ts`](src/data/site.ts): hero, about, the stack layers and contacts.
 Components are in `src/components/`, design tokens (colours, fonts, spacing) at the top of `src/styles/global.css`.
 
+## Share image
+
+`public/og.png` (1200×630, used for link previews) is generated from the hero copy in `src/data/site.ts`, with the site's fonts and palette:
+
+```sh
+npm run og
+```
+
+Run it again whenever the hero lines change. It needs a local Chrome or Chromium (set `CHROME_PATH` if it is not found).
+
 ## Deploy
 
 Every push to `main` builds and publishes the site via `.github/workflows/deploy.yml`.
