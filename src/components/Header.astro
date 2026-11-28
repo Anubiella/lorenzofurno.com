@@ -10,8 +10,8 @@ const links = [
 
 <header class="header">
   <div class="wrap bar">
-    <a href="#top" class="brand serif" aria-label={`${site.name}, back to top`}>
-      Lorenzo <em>Furno</em>
+    <a href="#top" class="brand display" aria-label={`${site.name}, back to top`}>
+      Lorenzo <span class="deep">Furno</span>
     </a>
 
     <nav aria-label="Main">
@@ -70,13 +70,16 @@ const links = [
   }
 
   .brand {
-    font-size: 1.5rem;
+    font-size: 1.25rem;
     line-height: 1;
+    letter-spacing: -0.02em;
     margin-right: auto;
   }
 
-  .brand em {
+  .brand .deep {
     color: var(--accent);
+    font-weight: var(--wght-deep);
+    font-stretch: var(--wdth-deep);
   }
 
   .nav {
@@ -131,7 +134,16 @@ const links = [
   }
 
   @media (max-width: 30rem) {
-    .brand em {
+    .bar {
+      gap: 0.75rem;
+    }
+    .nav {
+      gap: 0.75rem;
+    }
+  }
+
+  @media (max-width: 22rem) {
+    .brand .deep {
       display: none;
     }
   }

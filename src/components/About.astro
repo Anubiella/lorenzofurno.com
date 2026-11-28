@@ -20,7 +20,7 @@ import { about } from '../data/site';
         {about.principles.map((pr, i) => (
           <li class="reveal" style={`--delay: ${i * 0.1}s`}>
             <span class="num mono">0{i + 1}</span>
-            <h3 class="serif">{pr.title}</h3>
+            <h3 class="display">{pr.title}</h3>
             <p>{pr.text}</p>
           </li>
         ))}
@@ -28,7 +28,7 @@ import { about } from '../data/site';
 
       <aside class="offscreen reveal">
         <p class="mono">{about.offscreen.title}</p>
-        <p class="serif quote">{about.offscreen.text}</p>
+        <p class="display quote">{about.offscreen.text}</p>
       </aside>
     </div>
   </div>
@@ -82,8 +82,11 @@ import { about } from '../data/site';
   }
 
   .principles h3 {
-    font-size: clamp(2rem, 4vw, 2.75rem);
+    font-size: clamp(1.6rem, 3.6vw, 2.6rem);
     line-height: 1;
+    font-weight: 560;
+    font-stretch: 84%;
+    letter-spacing: var(--track-l);
   }
 
   .principles p {
@@ -103,9 +106,10 @@ import { about } from '../data/site';
   }
 
   .quote {
-    font-size: clamp(1.6rem, 1.2rem + 1.6vw, 2.6rem);
-    line-height: 1.2;
+    font-size: clamp(1.5rem, 1.1rem + 1.5vw, 2.4rem);
+    line-height: 1.18;
     font-style: italic;
+    letter-spacing: -0.02em;
   }
 
   @media (min-width: 56rem) {

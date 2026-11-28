@@ -23,11 +23,11 @@ const last = stack.strata.length - 1;
       >
         <div class="wrap row reveal">
           <div class="depth">
-            <span class="serif d">{s.depth}</span>
+            <span class="display d">{s.depth}</span>
             <span class="mono kind">{s.kind}</span>
           </div>
           <div class="info">
-            <h3 class="serif">{s.name}</h3>
+            <h3 class="display">{s.name}</h3>
             <p>{s.text}</p>
           </div>
           <ul role="list" class="items">
@@ -80,9 +80,11 @@ const last = stack.strata.length - 1;
   }
 
   .d {
-    font-size: clamp(2.5rem, 5vw, 4rem);
+    font-size: clamp(2rem, 5vw, 4rem);
     line-height: 1;
     color: var(--accent);
+    font-weight: var(--wght);
+    font-stretch: var(--wdth);
     font-variant-numeric: tabular-nums;
     min-width: 2.5ch;
   }
@@ -91,10 +93,19 @@ const last = stack.strata.length - 1;
     color: var(--ink-soft);
   }
 
+  /* each layer down, the type is pressed narrower and heavier */
+  .stratum {
+    --depth: calc(var(--level) / 4);
+    --wdth: calc(100% - var(--depth) * 25%);
+    --wght: calc(400 + var(--depth) * 250);
+  }
+
   .info h3 {
-    font-size: clamp(1.9rem, 3.5vw, 2.75rem);
-    line-height: 1.05;
+    font-size: clamp(1.6rem, 3.5vw, 2.75rem);
+    line-height: 1.02;
     margin-bottom: 0.75rem;
+    font-weight: var(--wght);
+    font-stretch: var(--wdth);
   }
 
   .info p {
@@ -133,10 +144,6 @@ const last = stack.strata.length - 1;
       color-mix(in srgb, var(--stratum) var(--shade), var(--paper)),
       color-mix(in srgb, var(--stratum) calc(var(--shade) + 6%), var(--paper))
     );
-  }
-
-  .abyss .info h3 {
-    font-style: italic;
   }
 
   .abyss .items li {

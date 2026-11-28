@@ -7,11 +7,11 @@ const [a, b, c, d] = hero.lines;
   <div class="wrap">
     <p class="eyebrow mono enter">{hero.eyebrow}</p>
 
-    <h1 class="title serif">
+    <h1 class="title">
       <span class="line enter" style="--delay: 0.05s">{a}</span>
-      <span class="line enter" style="--delay: 0.15s"><em>{b}</em></span>
-      <span class="line indent enter" style="--delay: 0.3s">{c}</span>
-      <span class="line indent enter" style="--delay: 0.4s">{d}</span>
+      <span class="line enter" style="--delay: 0.15s"><span class="accent">{b}</span></span>
+      <span class="line deep enter" style="--delay: 0.3s">{c}</span>
+      <span class="line deep enter" style="--delay: 0.4s">{d}</span>
     </h1>
 
     <div class="foot">
@@ -44,22 +44,45 @@ const [a, b, c, d] = hero.lines;
   }
 
   .title {
-    font-size: clamp(3.1rem, min(10.5vw, 13svh), 9.5rem);
-    line-height: 0.92;
-    letter-spacing: -0.03em;
+    font-family: var(--font-display);
+    font-size: clamp(2.6rem, min(14vw, 12.5svh), 9rem);
+    line-height: 0.9;
+    letter-spacing: var(--track-xl);
+    font-weight: var(--wght-surface);
+    font-stretch: var(--wdth-surface);
   }
 
   .line {
     display: block;
   }
 
-  .line em {
+  .accent {
     color: var(--accent);
   }
 
-  .indent {
+  /* the second sentence is "deeper": narrow and heavy, compressed on load */
+  .deep {
     padding-left: clamp(1.5rem, 12vw, 12rem);
-    color: var(--ink-soft);
+    font-weight: var(--wght-deep);
+    font-stretch: var(--wdth-deep);
+    letter-spacing: -0.03em;
+    animation:
+      enter 1s var(--ease) both,
+      press 1.6s var(--ease) both;
+    animation-delay: var(--delay, 0s), calc(var(--delay, 0s) + 0.35s);
+  }
+
+  @keyframes press {
+    from {
+      font-weight: var(--wght-surface);
+      font-stretch: var(--wdth-surface);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .deep {
+      animation: none;
+    }
   }
 
   .foot {

@@ -15,7 +15,7 @@ const year = new Date().getFullYear();
     </header>
 
     <div class="grid">
-      <a class="email serif reveal" href={`mailto:${site.email}`}>
+      <a class="email display reveal" href={`mailto:${site.email}`}>
         <span>{user}</span><span class="at">@</span><wbr /><span>{domain}</span>
         <span class="arrow" aria-hidden="true">→</span>
       </a>
@@ -92,9 +92,14 @@ const year = new Date().getFullYear();
     transition: color 0.4s var(--ease), border-color 0.4s var(--ease);
   }
 
+  .email {
+    font-weight: 480;
+    font-stretch: 88%;
+  }
+
   .email .at {
-    font-style: italic;
     color: var(--c-accent);
+    font-weight: var(--wght-surface);
   }
 
   .email .arrow {

@@ -14,9 +14,17 @@
   --col: 12rem; /* left label column on desktop */
   --col-gap: 2rem;
 
-  --font-serif: 'Instrument Serif', 'Times New Roman', Georgia, serif;
-  --font-sans: 'Inter Variable', system-ui, -apple-system, 'Segoe UI', sans-serif;
-  --font-mono: 'JetBrains Mono Variable', ui-monospace, 'SF Mono', Menlo, monospace;
+  --font-display: 'Instrument Sans Variable', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-sans: 'Instrument Sans Variable', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-mono: 'DM Mono', ui-monospace, 'SF Mono', Menlo, monospace;
+
+  /* Type under pressure: surface type is wide and light, deep type narrow and heavy */
+  --wdth-surface: 100%;
+  --wdth-deep: 75%;
+  --wght-surface: 400;
+  --wght-deep: 650;
+  --track-xl: -0.036em;
+  --track-l: -0.028em;
 
   --gutter: clamp(1rem, 4vw, 3rem);
   --max: 78rem;
@@ -74,7 +82,6 @@ body {
   font-family: var(--font-sans);
   font-size: clamp(1rem, 0.95rem + 0.2vw, 1.125rem);
   line-height: 1.6;
-  font-feature-settings: 'ss01', 'cv11';
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   overflow-x: hidden;
@@ -94,6 +101,16 @@ ul[role='list'],
 ol[role='list'] {
   list-style: none;
   padding: 0;
+}
+
+p {
+  text-wrap: pretty;
+}
+
+h1,
+h2,
+h3 {
+  text-wrap: balance;
 }
 
 a {
@@ -123,14 +140,16 @@ a {
 .mono {
   font-family: var(--font-mono);
   font-size: 0.75rem;
-  letter-spacing: 0.04em;
+  font-weight: 400;
+  letter-spacing: 0.06em;
   text-transform: uppercase;
 }
 
-.serif {
-  font-family: var(--font-serif);
-  font-weight: 400;
-  letter-spacing: -0.01em;
+.display {
+  font-family: var(--font-display);
+  font-weight: var(--wght-surface);
+  font-stretch: var(--wdth-surface);
+  letter-spacing: var(--track-l);
 }
 
 .visually-hidden {
@@ -157,11 +176,12 @@ a {
 }
 
 .section-head h2 {
-  font-family: var(--font-serif);
-  font-weight: 400;
-  font-size: clamp(2.75rem, 7vw, 6rem);
-  line-height: 0.95;
-  letter-spacing: -0.02em;
+  font-family: var(--font-display);
+  font-weight: 560;
+  font-stretch: 84%;
+  font-size: clamp(2.25rem, 7vw, 6rem);
+  line-height: 0.92;
+  letter-spacing: var(--track-xl);
 }
 
 @media (min-width: 56rem) {
@@ -206,9 +226,6 @@ a {
   transition: none;
 }
 
-[tabindex='-1']:focus {
-  outline: none;
-}
 
 /* ---------- Entrance on load (pure CSS, ends visible even without JS) ---------- */
 .enter {
