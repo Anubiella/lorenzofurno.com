@@ -4,7 +4,7 @@ import '@fontsource-variable/instrument-sans/standard-italic.css';
 import '@fontsource/dm-mono/latin-400.css';
 import '@fontsource/dm-mono/latin-500.css';
 import '../styles/global.css';
-import { site } from '../data/site';
+import { site, stack } from '../data/site';
 
 const title = `${site.name} — ${site.role}`;
 const canonical = new URL(Astro.url.pathname, Astro.site).href;
@@ -12,18 +12,37 @@ const canonical = new URL(Astro.url.pathname, Astro.site).href;
 const ogImage = new URL('/og.png', Astro.site).href;
 const ogAlt = `${site.name}, ${site.role}: “I started at the surface. Then curiosity took me deeper.”`;
 
+// One graph: the person and the site, linked by @id. Skills come from the stack's
+// own labels, so the structured data never drifts from what the page shows.
+const personId = `${site.url}/#person`;
 const jsonLd = {
   '@context': 'https://schema.org',
-  '@type': 'Person',
-  name: site.name,
-  jobTitle: site.role,
-  url: site.url,
-  sameAs: site.socials.map((s) => s.href),
+  '@graph': [
+    {
+      '@type': 'Person',
+      '@id': personId,
+      name: site.name,
+      jobTitle: site.role,
+      url: site.url,
+      description: site.description,
+      sameAs: site.socials.map((s) => s.href),
+      knowsAbout: ['Web development', 'Front-end development', ...stack.strata.flatMap((s) => s.items.map((i) => i.label))],
+    },
+    {
+      '@type': 'WebSite',
+      '@id': `${site.url}/#website`,
+      name: site.name,
+      url: site.url,
+      inLanguage: 'en-GB',
+      author: { '@id': personId },
+      publisher: { '@id': personId },
+    },
+  ],
 };
 ---
 
 <!doctype html>
-<html lang="en">
+<html lang="en-GB">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />

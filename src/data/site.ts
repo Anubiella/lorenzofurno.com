@@ -5,7 +5,7 @@ export const site = {
   role: 'Web Developer',
   url: 'https://lorenzofurno.com',
   description:
-    'Lorenzo Furno, web developer. Front-end by origin, curious by nature, with people at the centre of every project.',
+    'Lorenzo Furno, web developer: from the interface down to the database with Vue, Nuxt, Astro and PostgreSQL, and people at the centre of every project.',
   email: 'rathvelcar@libero.it',
   socials: [
     { label: 'GitHub', href: 'https://github.com/Anubiella', handle: '@Anubiella' },
