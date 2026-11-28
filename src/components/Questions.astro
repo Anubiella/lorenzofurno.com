@@ -1,0 +1,91 @@
+---
+import { faq } from '../data/site';
+
+// FAQPage structured data, built from the same copy the page shows
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: faq.items.map((item) => ({
+    '@type': 'Question',
+    name: item.q,
+    acceptedAnswer: { '@type': 'Answer', text: item.a },
+  })),
+};
+---
+
+<section
+  id="questions"
+  class="questions under"
+  style="--bg: var(--layer-4-end)"
+  data-layer="Questions"
+  data-under
+  aria-labelledby="questions-title"
+>
+  <div class="wrap">
+    <header class="section-head">
+      <p class="label mono reveal">04 / Questions</p>
+      <h2 id="questions-title" class="reveal">{faq.title}</h2>
+    </header>
+
+    <!-- answers always open: nothing to click, everything readable and indexable -->
+    <dl class="list">
+      {faq.items.map((item) => (
+        <div class="row reveal">
+          <dt class="display">{item.q}</dt>
+          <dd>{item.a}</dd>
+        </div>
+      ))}
+    </dl>
+  </div>
+
+  <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+</section>
+
+<style>
+  /* deep water: continues the abyss above and runs into the bedrock below */
+  .questions {
+    /* solid base under the gradient: read by assistive tools and forced-colours modes */
+    background-color: var(--layer-4-end);
+    background-image: linear-gradient(to bottom, var(--layer-4-end), var(--bedrock));
+    /* the contact section below continues the same deep blue: a short bottom gap is enough */
+    padding-block: clamp(5rem, 12vw, 9rem) clamp(1rem, 3vw, 2.5rem);
+  }
+
+  .list {
+    margin: 0;
+    display: grid;
+    border-top: 1px solid var(--rule);
+  }
+
+  .row {
+    display: grid;
+    gap: 0.6rem var(--col-gap);
+    padding-block: 1.5rem;
+    border-bottom: 1px solid var(--rule);
+  }
+
+  dt {
+    font-size: clamp(1.25rem, 1rem + 0.9vw, 1.75rem);
+    line-height: 1.15;
+    font-weight: 540;
+    font-stretch: 88%;
+    letter-spacing: -0.02em;
+  }
+
+  dd {
+    margin: 0;
+    color: var(--ink-soft);
+    max-width: 34rem;
+  }
+
+  @media (min-width: 56rem) {
+    .list {
+      margin-left: calc(var(--col) + var(--col-gap));
+    }
+    .row {
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      align-items: baseline;
+      padding-block: 1.75rem;
+    }
+  }
+</style>

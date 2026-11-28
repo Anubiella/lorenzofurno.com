@@ -223,6 +223,19 @@ a {
   }
 }
 
+/* Bigger tap area without moving anything: an invisible box around small text
+   links, so each one is at least 44px tall to a finger. --hit-x keeps neighbours apart. */
+.hit {
+  position: relative;
+}
+
+.hit::after {
+  content: '';
+  position: absolute;
+  inset-block: min(-12px, calc((100% - 44px) / 2));
+  inset-inline: calc(var(--hit-x, 6px) * -1);
+}
+
 /* Underline link */
 .link {
   background-image: linear-gradient(currentColor, currentColor);
@@ -235,6 +248,19 @@ a {
 .link:hover,
 .link:focus-visible {
   background-size: 100% 1px;
+}
+
+/* ---------- Under water ----------
+   Deep sections invert the palette: sand type on cobalt. Re-pointing the tokens
+   lets every child follow. The section sets --bg to its own ground. */
+.under {
+  --ink: var(--under-ink);
+  --ink-soft: var(--under-soft);
+  --ink-faint: var(--under-soft);
+  --accent: var(--under-ink);
+  --paper: var(--bg);
+  --rule: color-mix(in srgb, var(--under-ink) 20%, var(--bg));
+  color: var(--ink);
 }
 
 /* ---------- Reveal on scroll ----------

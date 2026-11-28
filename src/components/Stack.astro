@@ -1,5 +1,9 @@
 ---
+import * as simpleIcons from 'simple-icons';
 import { stack } from '../data/site';
+
+const iconPath = (key?: string) =>
+  key ? (simpleIcons as unknown as Record<string, { path: string } | undefined>)[key]?.path : undefined;
 const last = stack.strata.length - 1;
 // from this layer down (the back end) we are under water: the palette inverts
 const WATERLINE = 3;
@@ -8,7 +12,7 @@ const WATERLINE = 3;
 <section id="stack" class="stack" aria-labelledby="stack-title">
   <div class="wrap">
     <header class="section-head">
-      <p class="label mono reveal">02 / Stack</p>
+      <p class="label mono reveal">03 / Stack</p>
       <div>
         <h2 id="stack-title" class="reveal">{stack.title}</h2>
         <p class="intro reveal">{stack.intro}</p>
@@ -34,7 +38,19 @@ const WATERLINE = 3;
             <p>{s.text}</p>
           </div>
           <ul role="list" class="items">
-            {s.items.map((item) => <li class="mono">{item}</li>)}
+            {s.items.map((item) => {
+              const path = iconPath(item.icon);
+              return (
+                <li class="mono">
+                  {path && (
+                    <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                      <path d={path} />
+                    </svg>
+                  )}
+                  {item.label}
+                </li>
+              );
+            })}
           </ul>
         </div>
       </li>
@@ -68,17 +84,7 @@ const WATERLINE = 3;
     border-top-style: dashed;
   }
 
-  /* Under the waterline the layer inverts: sand type on cobalt.
-     Re-pointing the tokens here lets every child follow. */
-  .under {
-    --ink: var(--under-ink);
-    --ink-soft: var(--under-soft);
-    --ink-faint: var(--under-soft);
-    --accent: var(--under-ink);
-    --paper: var(--bg);
-    --rule: color-mix(in srgb, var(--under-ink) 20%, var(--bg));
-    color: var(--ink);
-  }
+  /* under the waterline the layer inverts: see .under in global.css */
 
   .row {
     display: grid;
@@ -134,6 +140,9 @@ const WATERLINE = 3;
   }
 
   .items li {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
     padding: 0.45rem 0.8rem;
     border: 1px solid color-mix(in srgb, var(--ink) 18%, transparent);
     border-radius: 999px;
@@ -145,6 +154,14 @@ const WATERLINE = 3;
     transition: border-color 0.3s var(--ease), transform 0.3s var(--ease);
   }
 
+  /* brand marks in the page's own ink: real logos, still two-tone */
+  .icon {
+    width: 0.95rem;
+    height: 0.95rem;
+    flex: none;
+    fill: currentColor;
+  }
+
   .items li:hover {
     border-color: var(--accent);
     transform: translateY(-2px);
@@ -152,7 +169,8 @@ const WATERLINE = 3;
 
   /* The last layer: open-ended, fades into the unknown */
   .abyss {
-    background: linear-gradient(to bottom, var(--layer-4), var(--layer-4-end));
+    background-color: var(--layer-4);
+    background-image: linear-gradient(to bottom, var(--layer-4), var(--layer-4-end));
   }
 
   .abyss .items li {

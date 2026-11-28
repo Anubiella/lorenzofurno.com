@@ -24,21 +24,6 @@ export const about = {
   title: 'People before clients.',
   paragraphs: [
     'I put curiosity and care at the centre of what I do, and I offer them to the person first, the client second. Every project begins with someone’s wish, often before it has a shape. That’s where my work starts: listening until the wish becomes clear, then turning it into something real.',
-    'And it doesn’t end at launch. I stay alongside the people I work with long after the site goes live, because a product is only finished when it keeps working for them.',
-  ],
-  principles: [
-    {
-      title: 'Welcome',
-      text: 'Every conversation starts open. You can say what you have in mind in your own words, without having to learn mine first.',
-    },
-    {
-      title: 'Listen',
-      text: 'Wishes before specifications. Understanding what someone really needs is the most important technical step there is.',
-    },
-    {
-      title: 'Accompany',
-      text: 'From the first sketch to launch day, and well beyond it. Nobody gets left alone with their product.',
-    },
   ],
   offscreen: {
     title: 'Off-screen',
@@ -46,7 +31,38 @@ export const about = {
   },
 };
 
-export const stack = {
+export const process = {
+  title: 'From a wish to launch day.',
+  intro: 'The same four steps, from the first conversation to long after the site goes live.',
+  steps: [
+    {
+      title: 'Welcome',
+      text: 'It starts with a conversation. You describe what you have in mind in your own words, without having to learn mine first.',
+    },
+    {
+      title: 'Listen',
+      text: 'I ask questions until the wish is clear, then sketch it in Figma so you can see it before any code exists.',
+    },
+    {
+      title: 'Build',
+      text: 'I build it from the surface down: the interface you touch first, then what holds it up underneath.',
+    },
+    {
+      title: 'Accompany',
+      text: 'Launch is a date, not the end. Changes, fixes and the next idea come back to me.',
+    },
+  ],
+};
+
+// Icons are simple-icons keys (CC0 brand marks), inlined at build time.
+// No icon: the brand is not in Simple Icons (Adobe) or the item is not a brand.
+type Item = { label: string; icon?: string };
+
+export const stack: {
+  title: string;
+  intro: string;
+  strata: { depth: string; name: string; kind: string; text: string; items: Item[] }[];
+} = {
   title: 'The descent.',
   intro:
     'Every layer below was reached the same way: a project needed it, so I went and learned it. This is how deep it goes, for now.',
@@ -56,35 +72,69 @@ export const stack = {
       name: 'Before the code',
       kind: 'Design',
       text: 'Where ideas get their shape. Interfaces get sketched and prototyped long before a single line is written.',
-      items: ['Figma', 'Adobe Creative Cloud'],
+      items: [{ label: 'Figma', icon: 'siFigma' }, { label: 'Adobe Creative Cloud' }],
     },
     {
       depth: '0',
       name: 'The surface',
       kind: 'Foundations',
       text: 'Where it all began. Semantic markup, layouts that hold up on every screen, and JavaScript without a safety net.',
-      items: ['HTML', 'CSS', 'Vanilla JavaScript'],
+      items: [
+        { label: 'HTML', icon: 'siHtml5' },
+        { label: 'CSS', icon: 'siCss' },
+        { label: 'Vanilla JavaScript', icon: 'siJavascript' },
+      ],
     },
     {
       depth: '−1',
       name: 'Frameworks',
       kind: 'Structure',
       text: 'From fast content sites to full applications, built with components and clear conventions.',
-      items: ['Vue', 'Nuxt', 'Astro'],
+      items: [
+        { label: 'Vue', icon: 'siVuedotjs' },
+        { label: 'Nuxt', icon: 'siNuxt' },
+        { label: 'Astro', icon: 'siAstro' },
+      ],
     },
     {
       depth: '−2',
       name: 'Back end & data',
       kind: 'Persistence',
       text: 'Where the data lives. I design the schemas and write the queries that feed the interface above.',
-      items: ['SQL', 'PostgreSQL', 'APIs'],
+      items: [{ label: 'SQL' }, { label: 'PostgreSQL', icon: 'siPostgresql' }, { label: 'APIs' }],
     },
     {
       depth: '−∞',
       name: 'Wherever it’s needed',
       kind: 'Uncharted',
       text: 'I don’t claim to master every layer, but I know how to reach them. Curiosity gets me asking the right questions, and AI as a working partner helps me find the answers.',
-      items: ['AI-assisted development'],
+      items: [{ label: 'AI-assisted development' }],
+    },
+  ],
+};
+
+export const faq = {
+  title: 'Questions, answered.',
+  items: [
+    {
+      q: 'Do you only build the front end?',
+      a: 'No. I started there, and today I also design the database, write the SQL and build the APIs behind the interface.',
+    },
+    {
+      q: 'Do you design in Figma too?',
+      a: 'Yes. Pages get sketched and shared in Figma first, so you can see the site and change your mind before any code is written.',
+    },
+    {
+      q: 'Where does AI fit in your work?',
+      a: 'It’s a working partner, mostly in the layers I don’t master yet. With it, very little stays out of reach.',
+    },
+    {
+      q: 'What happens after the site goes live?',
+      a: 'I stay. Changes, fixes and the next idea come back to me, for as long as the site keeps working for you.',
+    },
+    {
+      q: 'I only have a vague idea. Is that enough?',
+      a: 'Yes. A wish without a shape is a fine place to start: finding its shape is part of the work.',
     },
   ],
 };

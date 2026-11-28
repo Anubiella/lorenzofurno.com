@@ -10,14 +10,14 @@ const links = [
 
 <header class="header">
   <div class="wrap bar">
-    <a href="#top" class="brand display" aria-label={`${site.name}, back to top`}>
+    <a href="#top" class="brand display hit" aria-label={`${site.name}, back to top`}>
       Lorenzo <span class="deep">Furno</span>
     </a>
 
     <nav aria-label="Main">
       <ul role="list" class="nav">
         {links.map((l) => (
-          <li><a class="link mono" href={l.href}>{l.label}</a></li>
+          <li><a class="link mono hit" href={l.href}>{l.label}</a></li>
         ))}
       </ul>
     </nav>
@@ -107,6 +107,17 @@ const links = [
     color: var(--ink);
     cursor: pointer;
     transition: border-color 0.3s var(--ease);
+  }
+
+  /* 36px circle, 44px to a finger */
+  .theme {
+    position: relative;
+  }
+
+  .theme::after {
+    content: '';
+    position: absolute;
+    inset: calc((100% - 46px) / 2); /* always a 46px target, whatever the circle's size */
   }
 
   .theme:hover {
