@@ -21,7 +21,7 @@ Components are in `src/components/`, design tokens (colours, fonts, spacing) at 
 
 ## Share image
 
-`public/og.png` (1200×630, used for link previews) is generated from the hero copy in `src/data/site.ts`, with the site's fonts and palette:
+`public/og.png` (2400×1260, i.e. 1200×630 at 2x, used for link previews) is generated from the hero copy in `src/data/site.ts`, with the site's fonts and palette:
 
 ```sh
 npm run og

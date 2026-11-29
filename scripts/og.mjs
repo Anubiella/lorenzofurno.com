@@ -1,4 +1,4 @@
-// Generates the social share image (public/og.png, 1200x630) from the site's own
+// Generates the social share image (public/og.png, 2400x1260: 1200x630 at 2x) from the site's own
 // copy, fonts and palette, by rendering a small HTML page in headless Chrome.
 //
 //   npm run og
@@ -11,6 +11,9 @@ import { hero, site } from '../src/data/site.ts';
 
 const root = fileURLToPath(new URL('..', import.meta.url));
 const out = `${root}public/og.png`;
+// Laid out at 1200x630 CSS px, rendered at 2x (2400x1260): social sites scale it down
+// instead of up, so the type stays sharp on high-density screens after recompression.
+const SCALE = 2;
 
 const chrome = [
   process.env.CHROME_PATH,
@@ -83,7 +86,7 @@ const html = /* html */ `<!doctype html>
 const browser = await puppeteer.launch({ executablePath: chrome, headless: true });
 try {
   const page = await browser.newPage();
-  await page.setViewport({ width: 1200, height: 630, deviceScaleFactor: 1 });
+  await page.setViewport({ width: 1200, height: 630, deviceScaleFactor: SCALE });
   await page.setContent(html, { waitUntil: 'load' });
   await page.evaluate(() => document.fonts.ready);
   await page.screenshot({ path: out, type: 'png' });
