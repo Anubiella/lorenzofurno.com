@@ -29,6 +29,7 @@ if (!chrome) {
   process.exit(1);
 }
 
+// Only what reads at thumbnail size: the hero lines and the domain.
 // fonts inlined as data URIs, so the render does not depend on file access
 const font = (rel) =>
   `url(data:font/woff2;base64,${readFileSync(`${root}node_modules/${rel}`).toString('base64')}) format('woff2')`;
@@ -40,8 +41,6 @@ const html = /* html */ `<!doctype html>
 <html><head><meta charset="utf-8"><style>
   @font-face { font-family: 'IS'; font-weight: 400 700; font-stretch: 75% 100%;
     src: ${font('@fontsource-variable/instrument-sans/files/instrument-sans-latin-standard-normal.woff2')}; }
-  @font-face { font-family: 'DM'; font-weight: 400;
-    src: ${font('@fontsource/dm-mono/files/dm-mono-latin-400-normal.woff2')}; }
 
   :root { --sand: #e6dbc7; --cobalt: #062b8a; --deep: #03174f; }
   * { box-sizing: border-box; margin: 0; }
@@ -49,16 +48,13 @@ const html = /* html */ `<!doctype html>
   body { position: relative; overflow: hidden; background: var(--sand); color: var(--cobalt);
     font-family: 'IS', sans-serif; -webkit-font-smoothing: antialiased; }
 
-  .top { position: absolute; top: 58px; left: 72px; right: 72px; display: flex; justify-content: space-between;
-    font: 400 17px/1 'DM', monospace; letter-spacing: 0.06em; text-transform: uppercase; }
-
-  .title { position: absolute; top: 100px; left: 72px; font-size: 96px; line-height: 0.9;
+  .title { position: absolute; top: 60px; left: 72px; font-size: 104px; line-height: 0.9;
     letter-spacing: -0.036em; font-weight: 400; font-stretch: 100%; white-space: nowrap; }
   .title > span { display: block; }
   .slab { display: inline-block; background: linear-gradient(var(--cobalt), var(--cobalt)) no-repeat;
     background-size: 100% 0.86em; background-position: 0 0.17em; color: var(--sand);
     padding: 0 0.08em 0 0.05em; margin-left: -0.05em; }
-  .deep { padding-left: 106px; font-weight: 650; font-stretch: 75%; letter-spacing: -0.03em; }
+  .deep { padding-left: 116px; font-weight: 650; font-stretch: 75%; letter-spacing: -0.03em; }
 
   /* the hero's layer lines, then the waterline: sand above, cobalt below */
   .strata { position: absolute; left: 0; right: 0; bottom: 112px; display: flex; flex-direction: column; }
@@ -66,11 +62,9 @@ const html = /* html */ `<!doctype html>
   .band { position: absolute; left: 0; right: 0; bottom: 0; height: 112px;
     background: linear-gradient(to bottom, var(--cobalt), var(--deep)); color: var(--sand);
     display: flex; align-items: center; justify-content: space-between; padding: 0 72px; }
-  .domain { font-size: 40px; font-weight: 560; font-stretch: 84%; letter-spacing: -0.03em; }
-  .line { font: 400 17px/1.4 'DM', monospace; letter-spacing: 0.06em; text-transform: uppercase; opacity: 0.85; }
+  .domain { font-size: 48px; font-weight: 560; font-stretch: 84%; letter-spacing: -0.03em; }
 </style></head>
 <body>
-  <div class="top"><span>${site.name} · ${site.role}</span><span>000 m · Surface</span></div>
   <h1 class="title">
     <span>${a}</span>
     <span><span class="slab">${b}</span></span>
@@ -80,7 +74,7 @@ const html = /* html */ `<!doctype html>
   <div class="strata">${[0.12, 0.2, 0.3, 0.42, 0.56]
     .map((o, i) => `<i style="opacity:${o};margin-top:${3 + i * 2}px"></i>`)
     .join('')}</div>
-  <div class="band"><span class="domain">${domain}</span><span class="line">From the interface down to the database</span></div>
+  <div class="band"><span class="domain">${domain}</span></div>
 </body></html>`;
 
 const browser = await puppeteer.launch({ executablePath: chrome, headless: true });
